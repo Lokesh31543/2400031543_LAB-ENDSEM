@@ -1,0 +1,43 @@
+ React, { useState, useCallback, memo } from "react";
+
+const BookEventButton = memo(function BookEventButton({ id, onBook }) {
+  console.log(`BookEventButton ${id} rendered`);
+  return (
+    <button onClick={() => onBook(id)} style={{ marginRight: 8 }}>
+      Book Event {id}
+    </button>
+  );
+});
+
+export default function EventBooking() {
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [count, setCount] = useState(0);
+
+  const handleBookEvent = useCallback((id) => {
+    console.log("Booking event:", id);
+    setSelectedEvent(id);
+  }, []);
+
+  const handleUnrelatedChange = () => {
+    setCount((c) => c + 1);
+  };
+
+  console.log("EventBooking (parent) rendered");
+
+  return (
+    <div>
+      <h1>Event Booking Portal</h1>
+      <p>Selected Event: {selectedEvent ?? "None"}</p>
+
+      <BookEventButton id={1} onBook={handleBookEvent} />
+      <BookEventButton id={2} onBook={handleBookEvent} />
+      <BookEventButton id={3} onBook={handleBookEvent} />
+
+      <div style={{ marginTop: 16 }}>
+        <button onClick={handleUnrelatedChange}>
+          Re-render parent (count: {count})
+        </button>
+      </div>
+    </div>
+  );
+}
